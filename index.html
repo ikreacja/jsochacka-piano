@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joanna Sochacka - Pianiste Concertiste | Artiste Steinway</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%230a0a0a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='3' fill='none' stroke='%23d4af37' stroke-width='1' opacity='0.4'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' font-weight='400' fill='%23d4af37' text-anchor='middle' letter-spacing='2'%3EJS%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --gold-light: #e8cc6e;
+            --gold-dark: #a88a2a;
+            --black: #0a0a0a;
+            --black-light: #141414;
+            --black-card: #1a1a1a;
+            --white: #f0ece4;
+            --white-soft: #d8d4cc;
+            --gray: #888;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-quote: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Montserrat', 'Helvetica Neue', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hide non-active language elements */
+        [data-lang] { display: none; }
+        [data-lang].active { display: block; }
+        a[data-lang].active { display: inline; }
+        a.hero-cta[data-lang].active { display: inline-block; }
+        span[data-lang].active { display: inline; }
+        .contact-label[data-lang].active { display: inline-block; }
+        li[data-lang].active { display: block; }
+        .floating-quote p[data-lang].active { display: block; }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.4s, padding 0.4s, backdrop-filter 0.4s;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 12px 40px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-brand {
+            font-family: var(--font-display);
+            font-size: 1.3em;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-center a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.8em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-center a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-center a:hover {
+            color: var(--gold);
+        }
+
+        .nav-center a:hover::after {
+            width: 100%;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .lang-switcher button {
+            background: none;
+            border: 1px solid rgba(212,175,55,0.2);
+            color: var(--gray);
+            font-family: var(--font-body);
+            font-size: 0.65em;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .lang-switcher button:hover {
+            color: var(--white);
+            border-color: rgba(212,175,55,0.5);
+        }
+
+        .lang-switcher button.active {
+            color: var(--gold);
+            border-color: var(--gold);
+            background: rgba(212,175,55,0.1);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('images/hero-stage-spotlight.webp') center 20% / cover no-repeat;
+            filter: brightness(0.35);
+            transform: scale(1.1);
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            0% { transform: scale(1.1); }
+            100% { transform: scale(1.0); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(10,10,10,0.3) 0%,
+                rgba(10,10,10,0.1) 40%,
+                rgba(10,10,10,0.6) 80%,
+                rgba(10,10,10,1) 100%
+            );
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: flex-start;
+            gap: 60px;
+            max-width: 1100px;
+            padding: 80px 40px 40px;
+            width: 100%;
+        }
+
+        .hero-content {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-portrait {
+            flex: 0 0 320px;
+            position: relative;
+        }
+
+        .hero-portrait .portrait-photo {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            object-position: center top;
+            border: 1px solid rgba(212,175,55,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+
+        .hero-portrait .portrait-frame {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .hero-portrait .portrait-frame:hover .portrait-photo {
+            filter: brightness(1.05);
+            transition: filter 0.3s;
+        }
+
+        .hero-portrait .portrait-frame::after {
+            content: '';
+            position: absolute;
+            inset: 15px;
+            border: 1px solid rgba(212,175,55,0.3);
+            pointer-events: none;
+        }
+
+        .steinway-badge-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 16px;
+            opacity: 0;
+            animation: fadeUp 1s 1.8s forwards;
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s;
+        }
+
+        .steinway-badge-wrapper:hover {
+            opacity: 1 !important;
+        }
+
+        .steinway-badge-wrapper:hover .steinway-badge-text {
+            color: var(--gold);
+        }
+
+        .steinway-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+
+        .steinway-badge-text {
+            font-family: var(--font-body);
+            font-size: 0.6em;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            opacity: 0.7;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: 0.85em;
+            font-weight: 300;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 1s 0.3s forwards;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3em, 8vw, 6.5em);
+            font-weight: 400;
+            color: var(--white);
+            letter-spacing: 4px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 1s 0.6s forwards;
+        }
+
+        .hero-tagline {
+            font-family: var(--font-quote);
+            font-size: clamp(1.1em, 2.5vw, 1.6em);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--white-soft);
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeUp 1s 0.9s forwards;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 30px;
+            opacity: 0;
+            animation: fadeUp 1s 1.2s forwards;
+        }
+
+        .hero-cta {
+            font-family: var(--font-body);
+            font-size: 0.75em;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            border: 1px solid var(--gold);
+            padding: 14px 40px;
+            transition: all 0.4s;
+            opacity: 0;
+            animation: fadeUp 1s 1.5s forwards;
+        }
+
+        .hero-cta:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            opacity: 0;
+            animation: fadeUp 1s 2s forwards;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(180deg, var(--gold), transparent);
+            margin: 0 auto;
+            animation: scrollPulse 2s infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================
+           CINEMATIC IMAGE DIVIDERS
+           ============================================ */
+        .cinematic-break {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            overflow: hidden;
+            margin-top: -40px;
+            z-index: 1;
+        }
+
+        .cinematic-break img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.4) saturate(0.8);
+        }
+
+        .cinematic-break .overlay-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                var(--black) 0%,
+                transparent 15%,
+                transparent 85%,
+                var(--black) 100%
+            );
+        }
+
+        .cinematic-break .floating-quote {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            max-width: 700px;
+            padding: 0 30px;
+            z-index: 2;
+        }
+
+        .cinematic-break .floating-quote p {
+            font-family: var(--font-quote);
+            font-size: clamp(1.4em, 3vw, 2.2em);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--white);
+            line-height: 1.5;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+        }
+
+        .cinematic-break .floating-quote cite {
+            display: block;
+            margin-top: 20px;
+            font-family: var(--font-body);
+            font-style: normal;
+            font-size: 0.5em;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        /* ============================================
+           SECTION STYLING
+           ============================================ */
+        .section-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 100px 40px;
+        }
+
+        .section-label {
+            font-family: var(--font-body);
+            font-size: 0.7em;
+            font-weight: 500;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2em, 4vw, 3em);
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin-bottom: 50px;
+        }
+
+        /* ============================================
+           SECTION BACKGROUND IMAGES
+           ============================================ */
+        .section-with-bg {
+            position: relative;
+        }
+
+        .section-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.18;
+            z-index: 0;
+        }
+
+        .section-bg-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                var(--black) 0%,
+                transparent 12%,
+                transparent 88%,
+                var(--black) 100%
+            );
+            z-index: 0;
+        }
+
+        .section-with-bg > .section-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .critiques-bg {
+            background-image: url('images/concert-with-orchestra.webp');
+        }
+
+        .contact-bg {
+            background-image: url('images/stage-portrait-sequin-gown.webp');
+        }
+
+        .bio-bg {
+            background-image: url('images/piano-reflection-portrait.webp');
+            filter: saturate(0);
+        }
+
+        /* ============================================
+           CRITIQUES / PRESS QUOTES
+           ============================================ */
+        .quotes-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .quote-card {
+            background: linear-gradient(135deg, rgba(30,30,30,0.8), rgba(20,20,20,0.9));
+            border: 1px solid rgba(212,175,55,0.1);
+            border-radius: 2px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.4s, transform 0.4s;
+        }
+
+        .quote-card:hover {
+            border-color: rgba(212,175,55,0.3);
+            transform: translateY(-3px);
+        }
+
+        .quote-card::before {
+            content: '\201C';
+            font-family: var(--font-display);
+            font-size: 6em;
+            color: var(--gold);
+            opacity: 0.1;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        .quote-card .quote-text {
+            font-family: var(--font-quote);
+            font-size: 1.2em;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--white-soft);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-card .quote-source {
+            font-family: var(--font-body);
+            font-size: 0.75em;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .quote-featured {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(20,20,20,0.95));
+            padding: 50px;
+        }
+
+        .quote-featured .quote-text {
+            font-size: 1.5em;
+            color: var(--white);
+        }
+
+        @media (min-width: 768px) {
+            .quotes-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .quote-featured {
+                grid-column: 1 / -1;
+            }
+        }
+
+        /* ============================================
+           REPERTOIRE
+           ============================================ */
+        .repertoire-section {
+            position: relative;
+            padding-bottom: 40px;
+        }
+
+        .repertoire-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(180deg, var(--black) 0%, rgba(10,10,10,0.75) 50%, var(--black) 100%);
+            z-index: 0;
+        }
+
+        .repertoire-bg {
+            position: absolute;
+            inset: 0;
+            background: url('images/playing-piano-dramatic.webp') center 15% / auto 110% no-repeat;
+            opacity: 0.22;
+        }
+
+        .repertoire-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .repertoire-grid {
+            display: grid;
+            gap: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .repertoire-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .repertoire-group {
+            border-left: 2px solid rgba(212,175,55,0.3);
+            padding-left: 30px;
+        }
+
+        .repertoire-group h3 {
+            font-family: var(--font-display);
+            font-size: 1.3em;
+            font-weight: 400;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .repertoire-group ul {
+            list-style: none;
+        }
+
+        .repertoire-group li {
+            margin-bottom: 14px;
+            padding-left: 16px;
+            position: relative;
+            font-size: 0.95em;
+            font-weight: 300;
+            color: var(--white-soft);
+            line-height: 1.5;
+        }
+
+        .repertoire-group li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 5px;
+            height: 5px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+        }
+
+        .repertoire-group li strong {
+            font-weight: 500;
+            color: var(--white);
+        }
+
+        /* ============================================
+           BIOGRAPHIE
+           ============================================ */
+        .bio-layout {
+            display: grid;
+            gap: 60px;
+            align-items: start;
+        }
+
+        @media (min-width: 768px) {
+            .bio-layout {
+                grid-template-columns: 1fr 1.3fr;
+            }
+        }
+
+        .bio-image-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bio-image-wrapper {
+            position: relative;
+        }
+
+        .bio-image-wrapper img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            object-position: center top;
+            filter: brightness(0.9) saturate(0.9);
+        }
+
+        .bio-image-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 15px;
+            border: 1px solid rgba(212,175,55,0.3);
+            pointer-events: none;
+        }
+
+        .bio-text p {
+            font-size: 0.95em;
+            font-weight: 300;
+            color: var(--white-soft);
+            margin-bottom: 18px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .bio-text p:first-of-type {
+            font-family: var(--font-quote);
+            font-size: 1.3em;
+            font-weight: 400;
+            color: var(--white);
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .bio-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212,175,55,0.15);
+        }
+
+        .bio-stat {
+            text-align: center;
+        }
+
+        .bio-stat .number {
+            font-family: var(--font-display);
+            font-size: 2em;
+            color: var(--gold);
+            display: block;
+        }
+
+        .bio-stat .label {
+            font-size: 0.7em;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .bio-stat .label[data-lang] {
+            display: none;
+        }
+
+        .bio-stat .label[data-lang].active {
+            display: block;
+        }
+
+        /* ============================================
+           CONTACT
+           ============================================ */
+        .contact-section {
+            background: linear-gradient(180deg, var(--black) 0%, var(--black-light) 50%, var(--black) 100%);
+        }
+
+        .contact-grid {
+            display: grid;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        @media (min-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .contact-card {
+            background: rgba(25,25,25,0.8);
+            border: 1px solid rgba(212,175,55,0.1);
+            padding: 35px;
+            border-radius: 2px;
+        }
+
+        .contact-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.2em;
+            font-weight: 400;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .contact-card ul {
+            list-style: none;
+        }
+
+        .contact-card li {
+            margin-bottom: 12px;
+            font-size: 0.9em;
+            font-weight: 300;
+            color: var(--white-soft);
+        }
+
+        .contact-card a {
+            color: var(--white);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(212,175,55,0.3);
+            transition: border-color 0.3s, color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .contact-label {
+            color: var(--gray);
+            font-size: 0.85em;
+            display: inline-block;
+            width: 55px;
+        }
+
+        .contact-label[data-lang] {
+            display: none;
+        }
+
+        .contact-label[data-lang].active {
+            display: inline-block;
+        }
+
+        .social-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            background: rgba(25,25,25,0.6);
+            border: 1px solid rgba(212,175,55,0.15);
+            border-radius: 2px;
+            color: var(--white-soft);
+            text-decoration: none;
+            font-size: 0.8em;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .social-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(212,175,55,0.1);
+        }
+
+        footer p {
+            font-size: 0.75em;
+            font-weight: 300;
+            color: var(--gray);
+            letter-spacing: 1px;
+        }
+
+        .footer-steinway-badge {
+            display: inline-block;
+            margin-bottom: 15px;
+            font-family: var(--font-body);
+            font-size: 0.7em;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            border: 1px solid var(--gold-dark);
+            padding: 8px 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-steinway-badge:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+            background: rgba(212,175,55,0.1);
+        }
+
+        /* ============================================
+           SCROLL ANIMATIONS
+           ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ============================================
+           MOBILE HAMBURGER
+           ============================================ */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 1px;
+            background: var(--gold);
+            margin: 6px 0;
+            transition: all 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 14px 16px;
+                flex-wrap: nowrap;
+            }
+
+            .nav-brand {
+                font-size: 1em;
+                letter-spacing: 1.5px;
+                flex-shrink: 0;
+            }
+
+            .nav-toggle {
+                display: block;
+                z-index: 1001;
+                order: 3;
+            }
+
+            .nav-center {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 260px;
+                height: 100vh;
+                background: rgba(10,10,10,0.97);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+                transition: right 0.4s;
+                border-left: 1px solid rgba(212,175,55,0.15);
+            }
+
+            .nav-center.open {
+                right: 0;
+            }
+
+            .nav-center a {
+                font-size: 1em;
+            }
+
+            .section-container {
+                padding: 60px 20px;
+            }
+
+            .hero-inner {
+                flex-direction: column;
+                padding: 100px 20px 40px;
+                gap: 30px;
+            }
+
+            .hero-portrait {
+                flex: 0 0 auto;
+                width: 240px;
+                align-self: center;
+            }
+
+            .hero-title {
+                letter-spacing: 1px;
+                font-size: clamp(2.5em, 10vw, 4em);
+            }
+
+            .bio-highlights {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .bio-stat .number {
+                font-size: 1.5em;
+            }
+
+            .scroll-indicator {
+                bottom: 16px;
+            }
+
+            .scroll-indicator span {
+                height: 30px;
+            }
+
+            .hero-cta {
+                padding: 12px 28px;
+                font-size: 0.65em;
+                letter-spacing: 3px;
+            }
+
+            .lang-switcher {
+                order: 2;
+                margin-left: auto;
+                margin-right: 8px;
+                gap: 1px;
+            }
+
+            .lang-switcher button {
+                font-size: 0.55em;
+                padding: 3px 4px;
+            }
+        }
+
+        /* ============================================
+           GALLERY SLIDER
+           ============================================ */
+        .gallery-section {
+            padding: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(212,175,55,0.4);
+            background: rgba(10,10,10,0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: var(--gold);
+            font-size: 1.4em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .gallery-nav:hover {
+            background: rgba(212,175,55,0.15);
+            border-color: var(--gold);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .gallery-nav-prev { left: 12px; }
+        .gallery-nav-next { right: 12px; }
+
+        .gallery-nav.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .gallery-track {
+            display: flex;
+            gap: 6px;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            will-change: scroll-position;
+            padding: 0 40px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .gallery-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-track.dragging {
+            cursor: grabbing;
+        }
+
+        .gallery-track img {
+            flex: 0 0 auto;
+            height: 450px;
+            width: auto;
+            object-fit: cover;
+            filter: brightness(0.7) saturate(0.85);
+            transition: filter 0.4s, transform 0.4s;
+            border-radius: 2px;
+            pointer-events: auto;
+        }
+
+        .gallery-track img:hover {
+            filter: brightness(0.9) saturate(1);
+            transform: scale(1.02);
+        }
+
+        .gallery-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-body);
+            font-size: 0.65em;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            opacity: 1;
+            pointer-events: none;
+            transition: opacity 0.5s;
+            text-shadow: 0 0 8px rgba(212,175,55,0.6), 0 0 20px rgba(212,175,55,0.3);
+            animation: hintGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes hintGlow {
+            0% { opacity: 0.7; text-shadow: 0 0 6px rgba(212,175,55,0.4), 0 0 15px rgba(212,175,55,0.2); }
+            100% { opacity: 1; text-shadow: 0 0 10px rgba(212,175,55,0.8), 0 0 25px rgba(212,175,55,0.4); }
+        }
+
+        .gallery-hint.hidden {
+            opacity: 0;
+            animation: none;
+        }
+
+        @media (max-width: 600px) {
+            .gallery-track {
+                padding: 0 16px;
+            }
+            .gallery-track img {
+                height: 300px;
+            }
+        }
+
+        /* ============================================
+           LIGHTBOX
+           ============================================ */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border: 1px solid rgba(212,175,55,0.2);
+            box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .lightbox.open img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: 1px solid rgba(212,175,55,0.3);
+            color: var(--gold);
+            font-size: 1.5em;
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, border-color 0.3s;
+            border-radius: 2px;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(212,175,55,0.1);
+            border-color: var(--gold);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: 1px solid rgba(212,175,55,0.3);
+            color: var(--gold);
+            font-size: 1.5em;
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, border-color 0.3s;
+            border-radius: 2px;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(212,175,55,0.1);
+            border-color: var(--gold);
+        }
+
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+
+        @media (max-width: 600px) {
+            .lightbox-close { top: 15px; right: 15px; width: 40px; height: 40px; font-size: 1.2em; }
+            .lightbox-nav { width: 40px; height: 40px; font-size: 1.2em; }
+            .lightbox-prev { left: 10px; }
+            .lightbox-next { right: 10px; }
+        }
+
+        /* ============================================
+           PREFERS REDUCED MOTION
+           ============================================ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .hero-bg {
+                animation: none;
+                transform: scale(1);
+            }
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-brand">J. Sochacka</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-center" id="navLinks">
+            <li>
+                <a href="#critiques" data-lang="fr" class="active">Critiques</a>
+                <a href="#critiques" data-lang="en">Reviews</a>
+                <a href="#critiques" data-lang="pl">Recenzje</a>
+                <a href="#critiques" data-lang="de">Kritiken</a>
+                <a href="#critiques" data-lang="es">Cr&iacute;ticas</a>
+                <a href="#critiques" data-lang="zh">评论</a>
+            </li>
+            <li>
+                <a href="#galerie" data-lang="fr" class="active">Galerie</a>
+                <a href="#galerie" data-lang="en">Gallery</a>
+                <a href="#galerie" data-lang="pl">Galeria</a>
+                <a href="#galerie" data-lang="de">Galerie</a>
+                <a href="#galerie" data-lang="es">Galer&iacute;a</a>
+                <a href="#galerie" data-lang="zh">画廊</a>
+            </li>
+            <li>
+                <a href="#repertoire" data-lang="fr" class="active">R&eacute;pertoire</a>
+                <a href="#repertoire" data-lang="en">Repertoire</a>
+                <a href="#repertoire" data-lang="pl">Repertuar</a>
+                <a href="#repertoire" data-lang="de">Repertoire</a>
+                <a href="#repertoire" data-lang="es">Repertorio</a>
+                <a href="#repertoire" data-lang="zh">曲目</a>
+            </li>
+            <li>
+                <a href="#biographie" data-lang="fr" class="active">Biographie</a>
+                <a href="#biographie" data-lang="en">Biography</a>
+                <a href="#biographie" data-lang="pl">Biografia</a>
+                <a href="#biographie" data-lang="de">Biographie</a>
+                <a href="#biographie" data-lang="es">Biograf&iacute;a</a>
+                <a href="#biographie" data-lang="zh">传记</a>
+            </li>
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+        </ul>
+        <div class="lang-switcher">
+            <button data-set-lang="fr" class="active">FR</button>
+            <button data-set-lang="en">EN</button>
+            <button data-set-lang="pl">PL</button>
+            <button data-set-lang="de">DE</button>
+            <button data-set-lang="es">ES</button>
+            <button data-set-lang="zh">ZH</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-portrait">
+                <div class="portrait-frame">
+                    <img src="images/portrait-outdoor-casual.webp" alt="Joanna Sochacka - portrait" class="portrait-photo">
+                </div>
+                <a href="https://prod.steinway.com/artists/joanna-sochacka" target="_blank" rel="noopener" class="steinway-badge-wrapper">
+                    <img src="images/steinway-artist-badge.webp" alt="Steinway Artist" class="steinway-badge">
+                    <span class="steinway-badge-text">Steinway Artist</span>
+                </a>
+            </div>
+
+            <div class="hero-content">
+                <p class="hero-subtitle" data-lang="fr">Pianiste Concertiste &middot; Artiste Steinway</p>
+                <p class="hero-subtitle" data-lang="en">Concert Pianist &middot; Steinway Artist</p>
+                <p class="hero-subtitle" data-lang="pl">Pianistka Koncertowa &middot; Artystka Steinway</p>
+                <p class="hero-subtitle" data-lang="de">Konzertpianistin &middot; Steinway K&uuml;nstlerin</p>
+                <p class="hero-subtitle" data-lang="es">Pianista de Concierto &middot; Artista Steinway</p>
+                <p class="hero-subtitle" data-lang="zh">音乐会钢琴家 &middot; 施坦威艺术家</p>
+
+                <h1 class="hero-title">Joanna<br>Sochacka</h1>
+                <div class="hero-divider"></div>
+
+                <p class="hero-tagline" data-lang="fr">&laquo; Elle ne se contente pas de jouer. Elle vit dans la musique. &raquo;</p>
+                <p class="hero-tagline" data-lang="en">&ldquo;She doesn&rsquo;t just play. She lives in the music.&rdquo;</p>
+                <p class="hero-tagline" data-lang="pl">&bdquo;Ona nie gra &ndash; ona żyje w muzyce.&rdquo;</p>
+                <p class="hero-tagline" data-lang="de">&bdquo;Sie spielt nicht nur. Sie lebt in der Musik.&ldquo;</p>
+                <p class="hero-tagline" data-lang="es">&laquo; No se limita a tocar. Vive en la m&uacute;sica. &raquo;</p>
+                <p class="hero-tagline" data-lang="zh">&ldquo;她不仅仅是在演奏，她活在音乐之中。&rdquo;</p>
+
+                <a href="#repertoire" class="hero-cta" data-lang="fr">R&eacute;pertoire 2025&ndash;2027</a>
+                <a href="#repertoire" class="hero-cta" data-lang="en">Repertoire 2025&ndash;2027</a>
+                <a href="#repertoire" class="hero-cta" data-lang="pl">Repertuar 2025&ndash;2027</a>
+                <a href="#repertoire" class="hero-cta" data-lang="de">Repertoire 2025&ndash;2027</a>
+                <a href="#repertoire" class="hero-cta" data-lang="es">Repertorio 2025&ndash;2027</a>
+                <a href="#repertoire" class="hero-cta" data-lang="zh">曲目 2025&ndash;2027</a>
+            </div>
+        </div>
+        <div class="scroll-indicator"><span></span></div>
+    </section>
+
+    <!-- CINEMATIC BREAK - Piano reflection -->
+    <div class="cinematic-break">
+        <img src="images/concert-orchestra-green-lights.webp" alt="Joanna Sochacka - concert with orchestra" loading="lazy" style="object-position: center 40%;">
+        <div class="overlay-gradient"></div>
+        <div class="floating-quote">
+            <p data-lang="fr" class="active">&laquo; Elle explore avec intelligence et une grande culture pianistique des univers sonores tr&egrave;s diff&eacute;rents &raquo;
+                <cite>Pizzicato Magazine</cite>
+            </p>
+            <p data-lang="en">&ldquo;She explores with intelligence and great pianistic culture very different sound universes&rdquo;
+                <cite>Pizzicato Magazine</cite>
+            </p>
+            <p data-lang="pl">&bdquo;Z inteligencją i wielką kulturą pianistyczną eksploruje bardzo r&oacute;żne światy dźwięk&oacute;w&rdquo;
+                <cite>Pizzicato Magazine</cite>
+            </p>
+            <p data-lang="de">&bdquo;Sie erkundet mit Intelligenz und gro&szlig;er pianistischer Kultur sehr unterschiedliche Klangwelten&ldquo;
+                <cite>Pizzicato Magazine</cite>
+            </p>
+            <p data-lang="es">&laquo; Explora con inteligencia y una gran cultura pianística universos sonoros muy diferentes &raquo;
+                <cite>Pizzicato Magazine</cite>
+            </p>
+            <p data-lang="zh">&ldquo;她以智慧和深厚的钢琴文化素养，探索着截然不同的声音世界&rdquo;
+                <cite>Pizzicato Magazine</cite>
+            </p>
+        </div>
+    </div>
+
+    <!-- CRITIQUES -->
+    <section id="critiques" class="section-with-bg">
+        <div class="section-bg critiques-bg"></div>
+        <div class="section-bg-gradient"></div>
+        <div class="section-container">
+            <p class="section-label reveal" data-lang="fr">La presse internationale</p>
+            <p class="section-label reveal" data-lang="en">International press</p>
+            <p class="section-label reveal" data-lang="pl">Prasa międzynarodowa</p>
+            <p class="section-label reveal" data-lang="de">Internationale Presse</p>
+            <p class="section-label reveal" data-lang="es">Prensa internacional</p>
+            <p class="section-label reveal" data-lang="zh">国际媒体</p>
+
+            <h2 class="section-title reveal reveal-delay-1" data-lang="fr">Critiques</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="en">Reviews</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="pl">Recenzje</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="de">Kritiken</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="es">Cr&iacute;ticas</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="zh">评论</h2>
+
+            <div class="section-line reveal reveal-delay-2"></div>
+
+            <div class="quotes-grid">
+                <div class="quote-card quote-featured reveal">
+                    <p class="quote-text" data-lang="fr">&laquo; Joanna Sochacka explore avec intelligence et une grande culture
+                        pianistique des univers sonores tr&egrave;s diff&eacute;rents (...) elle fait preuve d'une concentration
+                        extr&ecirc;me dans le mouvement lent, tandis que le finale vif et dramatique est d'une virtuosit&eacute;
+                        stup&eacute;fiante. La pianiste n'a pas non plus de difficult&eacute; avec la virtuosit&eacute; des &Eacute;tudes &mdash;
+                        elle les joue avec une pr&eacute;cision tranchante. &raquo;</p>
+                    <p class="quote-text" data-lang="en">&ldquo;Joanna Sochacka explores with intelligence and great pianistic culture
+                        very different sound universes (...) she shows extreme concentration in the slow movement,
+                        while the lively and dramatic finale displays astonishing virtuosity. The pianist has no difficulty
+                        with the virtuosity of the Etudes either &mdash; she plays them with cutting precision.&rdquo;</p>
+                    <p class="quote-text" data-lang="pl">&bdquo;Joanna Sochacka z inteligencją i wielką kulturą pianistyczną
+                        eksploruje bardzo r&oacute;żne światy dźwięk&oacute;w (...) wykazuje ekstremalną koncentrację
+                        w części wolnej, podczas gdy żywy i dramatyczny finał jest oszałamiająco wirtuozowski.
+                        Pianistka nie ma też trudności z wirtuozerią Etiud &mdash; gra je z ostrą precyzją.&rdquo;</p>
+                    <p class="quote-text" data-lang="de">&bdquo;Joanna Sochacka erkundet mit Intelligenz und gro&szlig;er pianistischer Kultur
+                        sehr unterschiedliche Klangwelten (...) sie zeigt extreme Konzentration im langsamen Satz,
+                        w&auml;hrend das lebhafte und dramatische Finale eine verbl&uuml;ffende Virtuosit&auml;t aufweist.
+                        Die Pianistin hat auch keine Schwierigkeiten mit der Virtuosit&auml;t der Et&uuml;den &mdash;
+                        sie spielt sie mit schneidender Pr&auml;zision.&ldquo;</p>
+                    <p class="quote-text" data-lang="es">&laquo; Joanna Sochacka explora con inteligencia y una gran cultura
+                        pianística universos sonoros muy diferentes (...) muestra una concentraci&oacute;n
+                        extrema en el movimiento lento, mientras que el final vivo y dram&aacute;tico despliega una virtuosidad
+                        asombrosa. La pianista tampoco tiene dificultad con la virtuosidad de los Estudios &mdash;
+                        los interpreta con una precisi&oacute;n cortante. &raquo;</p>
+                    <p class="quote-text" data-lang="zh">&ldquo;Joanna Sochacka以智慧和深厚的钢琴文化素养探索着截然不同的声音世界(……)她在慢板乐章中展现出极度的专注，而充满活力和戏剧性的终曲则展示了令人惊叹的技巧。这位钢琴家在练习曲的技巧上同样毫无困难——她以锋利的精准度演奏。&rdquo;</p>
+                    <p class="quote-source">Pizzicato Magazine</p>
+                </div>
+
+                <div class="quote-card reveal">
+                    <p class="quote-text" data-lang="fr">&laquo; L'interpr&eacute;tation de Sochacka poss&egrave;de une aust&eacute;rit&eacute;, une
+                        imperm&eacute;abilit&eacute; presque &eacute;motionnelle, mais qui ne m&egrave;ne pas &agrave; l'ennui. L'auditeur devient un
+                        &eacute;tranger qui observe avec empressement, essayant de comprendre le myst&egrave;re. (...) Sochacka
+                        surmonte les d&eacute;fis techniques avec aisance tout en savourant clairement l'humour enjou&eacute; et
+                        excentrique. &raquo;</p>
+                    <p class="quote-text" data-lang="en">&ldquo;Sochacka&rsquo;s interpretation possesses an austerity, an almost
+                        emotional impermeability, but one that does not lead to boredom. The listener becomes a
+                        stranger observing eagerly, trying to understand the mystery. (...) Sochacka
+                        overcomes technical challenges with ease while clearly savoring the playful and
+                        eccentric humor.&rdquo;</p>
+                    <p class="quote-text" data-lang="pl">&bdquo;Interpretacja Sochackiej posiada surowość, niemal emocjonalną
+                        nieprzeniknioność, kt&oacute;ra jednak nie prowadzi do nudy. Słuchacz staje się
+                        obcym, kt&oacute;ry z zapałem obserwuje, pr&oacute;bując zrozumieć tajemnicę. (...) Sochacka
+                        pokonuje wyzwania techniczne z łatwością, wyraźnie delektując się figlarnym i
+                        ekscentrycznym humorem.&rdquo;</p>
+                    <p class="quote-text" data-lang="de">&bdquo;Sochackas Interpretation besitzt eine Strenge, eine fast
+                        emotionale Undurchl&auml;ssigkeit, die jedoch nicht zur Langeweile f&uuml;hrt. Der Zuh&ouml;rer wird zum
+                        Fremden, der eifrig beobachtet und versucht, das Geheimnis zu verstehen. (...) Sochacka
+                        &uuml;berwindet technische Herausforderungen mit Leichtigkeit und genie&szlig;t dabei deutlich den
+                        verspielten und exzentrischen Humor.&ldquo;</p>
+                    <p class="quote-text" data-lang="es">&laquo; La interpretaci&oacute;n de Sochacka posee una austeridad, una
+                        impermeabilidad casi emocional, pero que no conduce al aburrimiento. El oyente se convierte en un
+                        extra&ntilde;o que observa con avidez, intentando comprender el misterio. (...) Sochacka
+                        supera los desaf&iacute;os t&eacute;cnicos con facilidad mientras saborea claramente el humor juguet&oacute;n y
+                        exc&eacute;ntrico. &raquo;</p>
+                    <p class="quote-text" data-lang="zh">&ldquo;Sochacka的演绎具有一种严肃，一种近乎情感上的不可渗透性，但并不令人感到无聊。听众成为一个急切观察的陌生人，试图理解其中的奥秘。(……)Sochacka轻松地克服了技术挑战，同时显然在品味那种俏皮而古怪的幽默。&rdquo;</p>
+                    <p class="quote-source">The New York Classic Review</p>
+                </div>
+
+                <div class="quote-card reveal">
+                    <p class="quote-text" data-lang="fr">&laquo; Sochacka fait ressortir un &eacute;ventail kal&eacute;idoscopique de nuances et
+                        de couleurs. Elle fait preuve d'une interaction harmonique &eacute;blouissante avec une dynamique &agrave;
+                        couper le souffle. &raquo;</p>
+                    <p class="quote-text" data-lang="en">&ldquo;Sochacka brings out a kaleidoscopic range of nuances and
+                        colors. She demonstrates dazzling harmonic interaction with breathtaking dynamics.&rdquo;</p>
+                    <p class="quote-text" data-lang="pl">&bdquo;Sochacka wydobywa kalejdoskopową gamę nians&oacute;w i
+                        kolor&oacute;w. Demonstruje olśniewającą interakcję harmoniczną z zapierającą dech dynamiką.&rdquo;</p>
+                    <p class="quote-text" data-lang="de">&bdquo;Sochacka bringt ein kaleidoskopisches Spektrum an Nuancen und
+                        Farben hervor. Sie zeigt eine blendende harmonische Interaktion mit atemberaubender Dynamik.&ldquo;</p>
+                    <p class="quote-text" data-lang="es">&laquo; Sochacka despliega un abanico caleidosc&oacute;pico de matices y
+                        colores. Demuestra una deslumbrante interacci&oacute;n arm&oacute;nica con una din&aacute;mica impresionante. &raquo;</p>
+                    <p class="quote-text" data-lang="zh">&ldquo;Sochacka展现出万花筒般丰富的细腻层次与色彩。她展示了令人眼花缭乱的和声互动与令人屏息的力度变化。&rdquo;</p>
+                    <p class="quote-source">World Music Report, Canada</p>
+                </div>
+
+                <div class="quote-card reveal">
+                    <p class="quote-text" data-lang="fr">&laquo; Elle ne se contente pas de jouer. Elle vit dans la musique. &raquo;</p>
+                    <p class="quote-text" data-lang="en">&ldquo;She doesn&rsquo;t just play. She lives in the music.&rdquo;</p>
+                    <p class="quote-text" data-lang="pl">&bdquo;Ona nie gra. Ona żyje w muzyce.&rdquo;</p>
+                    <p class="quote-text" data-lang="de">&bdquo;Sie spielt nicht nur. Sie lebt in der Musik.&ldquo;</p>
+                    <p class="quote-text" data-lang="es">&laquo; No se limita a tocar. Vive en la m&uacute;sica. &raquo;</p>
+                    <p class="quote-text" data-lang="zh">&ldquo;她不仅仅是在演奏，她活在音乐之中。&rdquo;</p>
+                    <p class="quote-source">General Anzeiger, Bonn</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SLIDER -->
+    <div class="gallery-section" id="galerie">
+        <button class="gallery-nav gallery-nav-prev hidden" id="galleryPrev" aria-label="Previous">&#8249;</button>
+        <button class="gallery-nav gallery-nav-next" id="galleryNext" aria-label="Next">&#8250;</button>
+        <div class="gallery-track" id="galleryTrack">
+            <img src="images/hero-stage-spotlight.webp" alt="Joanna Sochacka - stage spotlight" loading="lazy">
+            <img src="images/concert-with-orchestra.webp" alt="Joanna Sochacka - concert with orchestra" loading="lazy">
+            <img src="images/playing-piano-dramatic.webp" alt="Joanna Sochacka playing piano" loading="lazy">
+            <img src="images/concert-blue-lights.webp" alt="Joanna Sochacka - concert in blue lights" loading="lazy">
+            <img src="images/concert-orchestra-green-lights.webp" alt="Joanna Sochacka on stage with orchestra" loading="lazy">
+            <img src="images/standing-ovation-sparkle-dress.webp" alt="Joanna Sochacka - standing ovation" loading="lazy">
+            <img src="images/portrait-at-steinway-piano.webp" alt="Joanna Sochacka at Steinway piano" loading="lazy">
+            <img src="images/piano-reflection-portrait.webp" alt="Joanna Sochacka - piano reflection" loading="lazy">
+            <img src="images/stage-portrait-sequin-gown.webp" alt="Joanna Sochacka - stage portrait" loading="lazy">
+            <img src="images/portrait-outdoor-casual.webp" alt="Joanna Sochacka - outdoor portrait" loading="lazy">
+        </div>
+        <p class="gallery-hint" id="galleryHint" data-lang="fr">&#8592; Glisser pour voir plus &middot; Cliquer pour agrandir &#8594;</p>
+        <p class="gallery-hint" id="galleryHintEn" data-lang="en">&#8592; Drag to see more &middot; Click to enlarge &#8594;</p>
+        <p class="gallery-hint" id="galleryHintPl" data-lang="pl">&#8592; Przeciągnij, aby zobaczyć więcej &middot; Kliknij, aby powiększyć &#8594;</p>
+        <p class="gallery-hint" id="galleryHintDe" data-lang="de">&#8592; Ziehen f&uuml;r mehr &middot; Klicken zum Vergr&ouml;&szlig;ern &#8594;</p>
+        <p class="gallery-hint" id="galleryHintEs" data-lang="es">&#8592; Deslizar para ver m&aacute;s &middot; Clic para ampliar &#8594;</p>
+        <p class="gallery-hint" id="galleryHintZh" data-lang="zh">&#8592; 滑动查看更多 &middot; 点击放大 &#8594;</p>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">&#8249;</button>
+        <img src="" alt="" id="lightboxImg">
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">&#8250;</button>
+    </div>
+
+    <!-- REPERTOIRE -->
+    <section id="repertoire" class="repertoire-section">
+        <div class="repertoire-bg"></div>
+        <div class="section-container repertoire-content">
+            <p class="section-label reveal" data-lang="fr">Concertos avec orchestre</p>
+            <p class="section-label reveal" data-lang="en">Concertos with orchestra</p>
+            <p class="section-label reveal" data-lang="pl">Koncerty z orkiestrą</p>
+            <p class="section-label reveal" data-lang="de">Konzerte mit Orchester</p>
+            <p class="section-label reveal" data-lang="es">Conciertos con orquesta</p>
+            <p class="section-label reveal" data-lang="zh">管弦乐协奏曲</p>
+
+            <h2 class="section-title reveal reveal-delay-1" data-lang="fr">R&eacute;pertoire 2025&ndash;2027</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="en">Repertoire 2025&ndash;2027</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="pl">Repertuar 2025&ndash;2027</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="de">Repertoire 2025&ndash;2027</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="es">Repertorio 2025&ndash;2027</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="zh">曲目 2025&ndash;2027</h2>
+
+            <div class="section-line reveal reveal-delay-2"></div>
+
+            <div class="repertoire-grid">
+                <div class="repertoire-group reveal">
+                    <h3 data-lang="fr">Concertos classiques</h3>
+                    <h3 data-lang="en">Classical Concertos</h3>
+                    <h3 data-lang="pl">Koncerty klasyczne</h3>
+                    <h3 data-lang="de">Klassische Konzerte</h3>
+                    <h3 data-lang="es">Conciertos cl&aacute;sicos</h3>
+                    <h3 data-lang="zh">古典协奏曲</h3>
+                    <ul>
+                        <li data-lang="fr"><strong>Wolfgang Amadeus Mozart</strong> &mdash; Concerto pour piano en r&eacute; mineur KV 466</li>
+                        <li data-lang="en"><strong>Wolfgang Amadeus Mozart</strong> &mdash; Piano Concerto in D minor KV 466</li>
+                        <li data-lang="pl"><strong>Wolfgang Amadeus Mozart</strong> &mdash; Koncert fortepianowy d-moll KV 466</li>
+                        <li data-lang="de"><strong>Wolfgang Amadeus Mozart</strong> &mdash; Klavierkonzert d-Moll KV 466</li>
+                        <li data-lang="es"><strong>Wolfgang Amadeus Mozart</strong> &mdash; Concierto para piano en re menor KV 466</li>
+                        <li data-lang="zh"><strong>Wolfgang Amadeus Mozart</strong> &mdash; d小调钢琴协奏曲 KV 466</li>
+
+                        <li data-lang="fr"><strong>Ludwig van Beethoven</strong> &mdash; Triple Concerto Op. 56</li>
+                        <li data-lang="en"><strong>Ludwig van Beethoven</strong> &mdash; Triple Concerto Op. 56</li>
+                        <li data-lang="pl"><strong>Ludwig van Beethoven</strong> &mdash; Koncert potr&oacute;jny op. 56</li>
+                        <li data-lang="de"><strong>Ludwig van Beethoven</strong> &mdash; Tripelkonzert Op. 56</li>
+                        <li data-lang="es"><strong>Ludwig van Beethoven</strong> &mdash; Triple Concierto Op. 56</li>
+                        <li data-lang="zh"><strong>Ludwig van Beethoven</strong> &mdash; 三重协奏曲 Op. 56</li>
+                    </ul>
+                </div>
+
+                <div class="repertoire-group reveal reveal-delay-1">
+                    <h3 data-lang="fr">XIX<sup>e</sup> Si&egrave;cle</h3>
+                    <h3 data-lang="en">19th Century</h3>
+                    <h3 data-lang="pl">XIX wiek</h3>
+                    <h3 data-lang="de">19. Jahrhundert</h3>
+                    <h3 data-lang="es">Siglo XIX</h3>
+                    <h3 data-lang="zh">十九世纪</h3>
+                    <ul>
+                        <li data-lang="fr"><strong>Franz Liszt</strong> &mdash; Concerto pour piano n&deg; 2 en la majeur S.125</li>
+                        <li data-lang="en"><strong>Franz Liszt</strong> &mdash; Piano Concerto No. 2 in A major S.125</li>
+                        <li data-lang="pl"><strong>Franz Liszt</strong> &mdash; II Koncert fortepianowy A-dur S.125</li>
+                        <li data-lang="de"><strong>Franz Liszt</strong> &mdash; Klavierkonzert Nr. 2 A-Dur S.125</li>
+                        <li data-lang="es"><strong>Franz Liszt</strong> &mdash; Concierto para piano n&ordm; 2 en la mayor S.125</li>
+                        <li data-lang="zh"><strong>Franz Liszt</strong> &mdash; 第二钢琴协奏曲 A大调 S.125</li>
+
+                        <li data-lang="fr"><strong>Piotr Tcha&iuml;kovski</strong> &mdash; Concerto pour piano n&deg; 1 en si b&eacute;mol mineur Op. 23</li>
+                        <li data-lang="en"><strong>Pyotr Tchaikovsky</strong> &mdash; Piano Concerto No. 1 in B-flat minor Op. 23</li>
+                        <li data-lang="pl"><strong>Piotr Czajkowski</strong> &mdash; I Koncert fortepianowy b-moll op. 23</li>
+                        <li data-lang="de"><strong>Pjotr Tschaikowski</strong> &mdash; Klavierkonzert Nr. 1 b-Moll Op. 23</li>
+                        <li data-lang="es"><strong>Piotr Chaikovski</strong> &mdash; Concierto para piano n&ordm; 1 en si bemol menor Op. 23</li>
+                        <li data-lang="zh"><strong>柴可夫斯基</strong> &mdash; 第一钢琴协奏曲 降b小调 Op. 23</li>
+                    </ul>
+                </div>
+
+                <div class="repertoire-group reveal">
+                    <h3 data-lang="fr">XX<sup>e</sup> Si&egrave;cle</h3>
+                    <h3 data-lang="en">20th Century</h3>
+                    <h3 data-lang="pl">XX wiek</h3>
+                    <h3 data-lang="de">20. Jahrhundert</h3>
+                    <h3 data-lang="es">Siglo XX</h3>
+                    <h3 data-lang="zh">二十世纪</h3>
+                    <ul>
+                        <li data-lang="fr"><strong>Sergue&iuml; Rachmaninov</strong> &mdash; Concerto pour piano n&deg; 3 en r&eacute; mineur Op. 30</li>
+                        <li data-lang="en"><strong>Sergei Rachmaninoff</strong> &mdash; Piano Concerto No. 3 in D minor Op. 30</li>
+                        <li data-lang="pl"><strong>Siergiej Rachmaninow</strong> &mdash; III Koncert fortepianowy d-moll op. 30</li>
+                        <li data-lang="de"><strong>Sergei Rachmaninow</strong> &mdash; Klavierkonzert Nr. 3 d-Moll Op. 30</li>
+                        <li data-lang="es"><strong>Sergu&eacute;i Rajm&aacute;ninov</strong> &mdash; Concierto para piano n&ordm; 3 en re menor Op. 30</li>
+                        <li data-lang="zh"><strong>拉赫玛尼诺夫</strong> &mdash; 第三钢琴协奏曲 d小调 Op. 30</li>
+
+                        <li data-lang="fr"><strong>Sergue&iuml; Prokofiev</strong> &mdash; Concerto pour piano n&deg; 2 en sol mineur Op. 16</li>
+                        <li data-lang="en"><strong>Sergei Prokofiev</strong> &mdash; Piano Concerto No. 2 in G minor Op. 16</li>
+                        <li data-lang="pl"><strong>Siergiej Prokofiew</strong> &mdash; II Koncert fortepianowy g-moll op. 16</li>
+                        <li data-lang="de"><strong>Sergei Prokofjew</strong> &mdash; Klavierkonzert Nr. 2 g-Moll Op. 16</li>
+                        <li data-lang="es"><strong>Sergu&eacute;i Prok&oacute;fiev</strong> &mdash; Concierto para piano n&ordm; 2 en sol menor Op. 16</li>
+                        <li data-lang="zh"><strong>普罗科菲耶夫</strong> &mdash; 第二钢琴协奏曲 g小调 Op. 16</li>
+
+                        <li data-lang="fr"><strong>Dmitri Chostakovitch</strong> &mdash; Concerto n&deg; 1 Op. 35</li>
+                        <li data-lang="en"><strong>Dmitri Shostakovich</strong> &mdash; Concerto No. 1 Op. 35</li>
+                        <li data-lang="pl"><strong>Dymitr Szostakowicz</strong> &mdash; I Koncert op. 35</li>
+                        <li data-lang="de"><strong>Dmitri Schostakowitsch</strong> &mdash; Konzert Nr. 1 Op. 35</li>
+                        <li data-lang="es"><strong>Dmitri Shostak&oacute;vich</strong> &mdash; Concierto n&ordm; 1 Op. 35</li>
+                        <li data-lang="zh"><strong>肖斯塔科维奇</strong> &mdash; 第一协奏曲 Op. 35</li>
+                    </ul>
+                </div>
+
+                <div class="repertoire-group reveal reveal-delay-1">
+                    <h3 data-lang="fr">Compositeurs polonais</h3>
+                    <h3 data-lang="en">Polish Composers</h3>
+                    <h3 data-lang="pl">Kompozytorzy polscy</h3>
+                    <h3 data-lang="de">Polnische Komponisten</h3>
+                    <h3 data-lang="es">Compositores polacos</h3>
+                    <h3 data-lang="zh">波兰作曲家</h3>
+                    <ul>
+                        <li data-lang="fr"><strong>Fryderyk Chopin</strong> &mdash; Concerto en mi mineur Op. 11</li>
+                        <li data-lang="en"><strong>Fryderyk Chopin</strong> &mdash; Concerto in E minor Op. 11</li>
+                        <li data-lang="pl"><strong>Fryderyk Chopin</strong> &mdash; Koncert e-moll op. 11</li>
+                        <li data-lang="de"><strong>Fryderyk Chopin</strong> &mdash; Konzert e-Moll Op. 11</li>
+                        <li data-lang="es"><strong>Fryderyk Chopin</strong> &mdash; Concierto en mi menor Op. 11</li>
+                        <li data-lang="zh"><strong>肖邦</strong> &mdash; e小调协奏曲 Op. 11</li>
+
+                        <li data-lang="fr"><strong>Grażyna Bacewicz</strong> &mdash; Concerto pour piano (1949)</li>
+                        <li data-lang="en"><strong>Grażyna Bacewicz</strong> &mdash; Piano Concerto (1949)</li>
+                        <li data-lang="pl"><strong>Grażyna Bacewicz</strong> &mdash; Koncert fortepianowy (1949)</li>
+                        <li data-lang="de"><strong>Grażyna Bacewicz</strong> &mdash; Klavierkonzert (1949)</li>
+                        <li data-lang="es"><strong>Grażyna Bacewicz</strong> &mdash; Concierto para piano (1949)</li>
+                        <li data-lang="zh"><strong>Grażyna Bacewicz</strong> &mdash; 钢琴协奏曲 (1949)</li>
+                    </ul>
+
+                    <h3 style="margin-top:35px;" data-lang="fr">Programme sp&eacute;cial</h3>
+                    <h3 style="margin-top:35px;" data-lang="en">Special Programme</h3>
+                    <h3 style="margin-top:35px;" data-lang="pl">Program specjalny</h3>
+                    <h3 style="margin-top:35px;" data-lang="de">Sonderprogramm</h3>
+                    <h3 style="margin-top:35px;" data-lang="es">Programa especial</h3>
+                    <h3 style="margin-top:35px;" data-lang="zh">特别节目</h3>
+                    <ul>
+                        <li data-lang="fr"><strong>Richard Addinsell</strong> &mdash; Concerto de Varsovie</li>
+                        <li data-lang="en"><strong>Richard Addinsell</strong> &mdash; Warsaw Concerto</li>
+                        <li data-lang="pl"><strong>Richard Addinsell</strong> &mdash; Koncert Warszawski</li>
+                        <li data-lang="de"><strong>Richard Addinsell</strong> &mdash; Warschauer Konzert</li>
+                        <li data-lang="es"><strong>Richard Addinsell</strong> &mdash; Concierto de Varsovia</li>
+                        <li data-lang="zh"><strong>Richard Addinsell</strong> &mdash; 华沙协奏曲</li>
+
+                        <li data-lang="fr"><strong>George Gershwin</strong> &mdash; Rhapsody in Blue</li>
+                        <li data-lang="en"><strong>George Gershwin</strong> &mdash; Rhapsody in Blue</li>
+                        <li data-lang="pl"><strong>George Gershwin</strong> &mdash; Rhapsody in Blue</li>
+                        <li data-lang="de"><strong>George Gershwin</strong> &mdash; Rhapsody in Blue</li>
+                        <li data-lang="es"><strong>George Gershwin</strong> &mdash; Rhapsody in Blue</li>
+                        <li data-lang="zh"><strong>George Gershwin</strong> &mdash; 蓝色狂想曲</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div style="text-align: center; padding: 50px 0;">
+        <div style="width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 auto;"></div>
+    </div>
+
+    <!-- BIOGRAPHIE -->
+    <section id="biographie">
+        <div class="section-container" style="padding-top: 40px;">
+            <p class="section-label reveal" data-lang="fr">Artiste Steinway</p>
+            <p class="section-label reveal" data-lang="en">Steinway Artist</p>
+            <p class="section-label reveal" data-lang="pl">Artystka Steinway</p>
+            <p class="section-label reveal" data-lang="de">Steinway K&uuml;nstlerin</p>
+            <p class="section-label reveal" data-lang="es">Artista Steinway</p>
+            <p class="section-label reveal" data-lang="zh">施坦威艺术家</p>
+
+            <h2 class="section-title reveal reveal-delay-1" data-lang="fr">Biographie</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="en">Biography</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="pl">Biografia</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="de">Biographie</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="es">Biograf&iacute;a</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="zh">传记</h2>
+
+            <div class="section-line reveal reveal-delay-2"></div>
+
+            <div class="bio-layout">
+                <div class="bio-image-column">
+                    <div class="bio-image-wrapper reveal">
+                        <img src="images/portrait-at-steinway-piano.webp" alt="Joanna Sochacka - Steinway Artist" loading="lazy">
+                    </div>
+                    <a href="https://prod.steinway.com/artists/joanna-sochacka" target="_blank" rel="noopener" class="steinway-badge-wrapper">
+                        <img src="images/steinway-artist-badge.webp" alt="Steinway Artist" class="steinway-badge">
+                        <span class="steinway-badge-text">Steinway Artist</span>
+                    </a>
+                </div>
+
+                <div class="bio-text reveal reveal-delay-1">
+                    <!-- FR -->
+                    <div data-lang="fr">
+                        <p>Pianiste de concert. Artiste Steinway. Bas&eacute;e &agrave; Hanovre, Allemagne.</p>
+
+                        <p>Elle s'est produite dans de nombreux pays &mdash; Angleterre, France, Autriche, Bulgarie,
+                            Allemagne, R&eacute;publique Tch&egrave;que, Espagne, Slovaquie, Suisse, Estonie, Pays-Bas, Italie,
+                            Moldavie, USA, Portugal, Argentine, Chili, Mac&eacute;doine, Venezuela, Isra&euml;l &mdash; dans les
+                            salles de concert les plus prestigieuses, notamment Carnegie Hall &agrave; New York, Royal Albert
+                            Hall &agrave; Londres, Beethoven-Haus Concert Hall &agrave; Bonn, Ehrbar Saal &agrave; Vienne, Forum National
+                            de la Musique &agrave; Wrocław, Philharmonie Nationale &agrave; Varsovie, Mozarteum &agrave; Salzbourg.</p>
+
+                        <p>Son premier CD consacr&eacute; &agrave; la musique pour piano de la compositrice polonaise Grażyna
+                            Bacewicz (DUX 1689), une premi&egrave;re mondiale phonographique, a &eacute;t&eacute; acclam&eacute; par la presse
+                            internationale &mdash; &laquo; l'une des meilleures nouvelles sorties CD &raquo; du
+                            Gramophone Magazine et du PIANIST Magazine, &laquo; What a Performance Award &raquo;.</p>
+
+                        <p>Son CD Chopin pour Sheva Collection (SH 298, distribution Naxos) est l'un des TOP
+                            Bestsellers du label. Elle a r&eacute;alis&eacute; de nombreux enregistrements pour TVP Kultura, France
+                            Musique, NPR Classical, Radio Nacional Argentina.</p>
+
+                        <p>Laur&eacute;ate de nombreux concours internationaux, dont le 17<sup>e</sup> Concours International Citt&agrave; di
+                            Padova (I<sup>er</sup> prix et tous les prix sp&eacute;ciaux, 2019). Pr&eacute;sidente de la Fondation de Musique
+                            AGITATO.</p>
+
+                        <p>Titulaire d'un doctorat, dipl&ocirc;m&eacute;e des universit&eacute;s de Graz, Gen&egrave;ve, Cracovie et Ł&oacute;dź.
+                            Actuellement professeure au d&eacute;partement de piano de l'Universit&eacute; de Musique Bacewicz de
+                            Ł&oacute;dź.</p>
+                    </div>
+
+                    <!-- EN -->
+                    <div data-lang="en">
+                        <p>Concert pianist. Steinway Artist. Based in Hanover, Germany.</p>
+
+                        <p>She has performed in numerous countries &mdash; England, France, Austria, Bulgaria,
+                            Germany, Czech Republic, Spain, Slovakia, Switzerland, Estonia, the Netherlands, Italy,
+                            Moldova, USA, Portugal, Argentina, Chile, Macedonia, Venezuela, Israel &mdash; at the
+                            most prestigious concert halls, including Carnegie Hall in New York, Royal Albert
+                            Hall in London, Beethoven-Haus Concert Hall in Bonn, Ehrbar Saal in Vienna, National Forum
+                            of Music in Wrocław, National Philharmonic in Warsaw, Mozarteum in Salzburg.</p>
+
+                        <p>Her first CD dedicated to the piano music of Polish composer Grażyna
+                            Bacewicz (DUX 1689), a world phonographic premiere, was acclaimed by the international
+                            press &mdash; &ldquo;one of the best new CD releases&rdquo; by
+                            Gramophone Magazine and PIANIST Magazine, &ldquo;What a Performance Award&rdquo;.</p>
+
+                        <p>Her Chopin CD for Sheva Collection (SH 298, Naxos distribution) is one of the label&rsquo;s TOP
+                            Bestsellers. She has made numerous recordings for TVP Kultura, France
+                            Musique, NPR Classical, Radio Nacional Argentina.</p>
+
+                        <p>Laureate of numerous international competitions, including the 17th International Competition Citt&agrave; di
+                            Padova (1st prize and all special prizes, 2019). President of the AGITATO Music Foundation.</p>
+
+                        <p>Holder of a doctoral degree, graduated from the universities of Graz, Geneva, Krak&oacute;w and Ł&oacute;dź.
+                            Currently professor at the piano department of the Bacewicz University of Music in Ł&oacute;dź.</p>
+                    </div>
+
+                    <!-- PL -->
+                    <div data-lang="pl">
+                        <p>Pianistka koncertowa. Artystka Steinway. Mieszka w Hanowerze, Niemcy.</p>
+
+                        <p>Występowała w wielu krajach &mdash; Anglia, Francja, Austria, Bułgaria,
+                            Niemcy, Czechy, Hiszpania, Słowacja, Szwajcaria, Estonia, Holandia, Włochy,
+                            Mołdawia, USA, Portugalia, Argentyna, Chile, Macedonia, Wenezuela, Izrael &mdash; w
+                            najbardziej prestiżowych salach koncertowych, w tym Carnegie Hall w Nowym Jorku, Royal Albert
+                            Hall w Londynie, Beethoven-Haus Concert Hall w Bonn, Ehrbar Saal w Wiedniu, Narodowe Forum
+                            Muzyki we Wrocławiu, Filharmonia Narodowa w Warszawie, Mozarteum w Salzburgu.</p>
+
+                        <p>Jej pierwsza płyta poświęcona muzyce fortepianowej polskiej kompozytorki Grażyny
+                            Bacewicz (DUX 1689), światowa premiera fonograficzna, została oklaskana przez prasę
+                            międzynarodową &mdash; &bdquo;jedno z najlepszych nowych wydań CD&rdquo; wg
+                            Gramophone Magazine i PIANIST Magazine, &bdquo;What a Performance Award&rdquo;.</p>
+
+                        <p>Jej płyta chopinowska dla Sheva Collection (SH 298, dystrybucja Naxos) jest jednym z TOP
+                            Bestseller&oacute;w wydawnictwa. Nagrała liczne nagrania dla TVP Kultura, France
+                            Musique, NPR Classical, Radio Nacional Argentina.</p>
+
+                        <p>Laureatka licznych konkurs&oacute;w międzynarodowych, w tym 17. Międzynarodowego Konkursu Citt&agrave; di
+                            Padova (I nagroda i wszystkie nagrody specjalne, 2019). Prezes Fundacji Muzycznej AGITATO.</p>
+
+                        <p>Doktor sztuki, absolwentka uniwersytet&oacute;w w Grazu, Genewie, Krakowie i Łodzi.
+                            Obecnie profesor w katedrze fortepianu Akademii Muzycznej im. Bacewicz w Łodzi.</p>
+                    </div>
+
+                    <!-- DE -->
+                    <div data-lang="de">
+                        <p>Konzertpianistin. Steinway K&uuml;nstlerin. Wohnhaft in Hannover, Deutschland.</p>
+
+                        <p>Sie ist in zahlreichen L&auml;ndern aufgetreten &mdash; England, Frankreich, &Ouml;sterreich, Bulgarien,
+                            Deutschland, Tschechien, Spanien, Slowakei, Schweiz, Estland, Niederlande, Italien,
+                            Moldawien, USA, Portugal, Argentinien, Chile, Mazedonien, Venezuela, Israel &mdash; in den
+                            renommiertesten Konzerth&auml;usern, darunter Carnegie Hall in New York, Royal Albert
+                            Hall in London, Beethoven-Haus Konzertsaal in Bonn, Ehrbar Saal in Wien, Nationales Forum
+                            der Musik in Wrocław, Nationale Philharmonie in Warschau, Mozarteum in Salzburg.</p>
+
+                        <p>Ihre erste CD mit Klaviermusik der polnischen Komponistin Grażyna
+                            Bacewicz (DUX 1689), eine phonographische Welturaufführung, wurde von der internationalen
+                            Presse gefeiert &mdash; &bdquo;eine der besten neuen CD-Ver&ouml;ffentlichungen&ldquo; laut
+                            Gramophone Magazine und PIANIST Magazine, &bdquo;What a Performance Award&ldquo;.</p>
+
+                        <p>Ihre Chopin-CD f&uuml;r Sheva Collection (SH 298, Naxos-Vertrieb) ist einer der TOP
+                            Bestseller des Labels. Sie hat zahlreiche Aufnahmen f&uuml;r TVP Kultura, France
+                            Musique, NPR Classical, Radio Nacional Argentina gemacht.</p>
+
+                        <p>Preistr&auml;gerin zahlreicher internationaler Wettbewerbe, darunter der 17. Internationale Wettbewerb Citt&agrave; di
+                            Padova (1. Preis und alle Sonderpreise, 2019). Pr&auml;sidentin der AGITATO Musikstiftung.</p>
+
+                        <p>Promotion, Absolventin der Universit&auml;ten Graz, Genf, Krakau und Ł&oacute;dź.
+                            Derzeit Professorin an der Klavierabteilung der Bacewicz-Musikuniversit&auml;t in Ł&oacute;dź.</p>
+                    </div>
+
+                    <!-- ES -->
+                    <div data-lang="es">
+                        <p>Pianista de concierto. Artista Steinway. Reside en Hannover, Alemania.</p>
+
+                        <p>Ha actuado en numerosos pa&iacute;ses &mdash; Inglaterra, Francia, Austria, Bulgaria,
+                            Alemania, Rep&uacute;blica Checa, Espa&ntilde;a, Eslovaquia, Suiza, Estonia, Pa&iacute;ses Bajos, Italia,
+                            Moldavia, EE.UU., Portugal, Argentina, Chile, Macedonia, Venezuela, Israel &mdash; en las
+                            salas de concierto m&aacute;s prestigiosas, incluyendo Carnegie Hall en Nueva York, Royal Albert
+                            Hall en Londres, Beethoven-Haus Concert Hall en Bonn, Ehrbar Saal en Viena, Foro Nacional
+                            de la M&uacute;sica en Wrocław, Filarm&oacute;nica Nacional en Varsovia, Mozarteum en Salzburgo.</p>
+
+                        <p>Su primer CD dedicado a la m&uacute;sica para piano de la compositora polaca Grażyna
+                            Bacewicz (DUX 1689), una primera mundial fonogr&aacute;fica, fue aclamado por la prensa
+                            internacional &mdash; &laquo;una de las mejores nuevas publicaciones en CD&raquo; seg&uacute;n
+                            Gramophone Magazine y PIANIST Magazine, &laquo;What a Performance Award&raquo;.</p>
+
+                        <p>Su CD de Chopin para Sheva Collection (SH 298, distribuci&oacute;n Naxos) es uno de los TOP
+                            Bestsellers del sello. Ha realizado numerosas grabaciones para TVP Kultura, France
+                            Musique, NPR Classical, Radio Nacional Argentina.</p>
+
+                        <p>Laureada de numerosos concursos internacionales, incluido el 17&ordm; Concurso Internacional Citt&agrave; di
+                            Padova (1er premio y todos los premios especiales, 2019). Presidenta de la Fundaci&oacute;n Musical AGITATO.</p>
+
+                        <p>Doctora en artes, graduada de las universidades de Graz, Ginebra, Cracovia y Ł&oacute;dź.
+                            Actualmente profesora en el departamento de piano de la Universidad de M&uacute;sica Bacewicz de Ł&oacute;dź.</p>
+                    </div>
+
+                    <!-- ZH -->
+                    <div data-lang="zh">
+                        <p>音乐会钢琴家。施坦威艺术家。现居德国汉诺威。</p>
+
+                        <p>她曾在众多国家演出——英国、法国、奥地利、保加利亚、德国、捷克、西班牙、斯洛伐克、瑞士、爱沙尼亚、荷兰、意大利、摩尔多瓦、美国、葡萄牙、阿根廷、智利、马其顿、委内瑞拉、以色列——在最负盛名的音乐厅登台，包括纽约卡内基音乐厅、伦敦皇家阿尔伯特音乐厅、波恩贝多芬故居音乐厅、维也纳Ehrbar Saal、弗罗茨瓦夫国家音乐论坛、华沙国家爱乐音乐厅、萨尔茨堡莫扎特音乐厅。</p>
+
+                        <p>她的首张CD专辑收录了波兰作曲家Grażyna Bacewicz的钢琴作品（DUX 1689），是世界首录，获得国际媒体的高度赞誉——被《Gramophone》杂志和《PIANIST》杂志评为"最佳新CD发行之一"，荣获"What a Performance Award"。</p>
+
+                        <p>她为Sheva Collection录制的肖邦专辑（SH 298，Naxos发行）是该厂牌最畅销的唱片之一。她还为TVP Kultura、France Musique、NPR Classical、阿根廷国家广播电台录制了大量作品。</p>
+
+                        <p>她是众多国际比赛的获奖者，包括第17届帕多瓦国际比赛（2019年一等奖及所有特别奖）。AGITATO音乐基金会主席。</p>
+
+                        <p>艺术学博士，毕业于格拉茨、日内瓦、克拉科夫和罗兹的大学。现任罗兹Bacewicz音乐大学钢琴系教授。</p>
+                    </div>
+
+                    <div class="bio-highlights">
+                        <div class="bio-stat">
+                            <span class="number">20+</span>
+                            <span class="label" data-lang="fr">Pays</span>
+                            <span class="label" data-lang="en">Countries</span>
+                            <span class="label" data-lang="pl">Kraj&oacute;w</span>
+                            <span class="label" data-lang="de">L&auml;nder</span>
+                            <span class="label" data-lang="es">Pa&iacute;ses</span>
+                            <span class="label" data-lang="zh">国家</span>
+                        </div>
+                        <div class="bio-stat">
+                            <span class="number">1<sup>er</sup></span>
+                            <span class="label" data-lang="fr">Prix Padova</span>
+                            <span class="label" data-lang="en">Prize Padova</span>
+                            <span class="label" data-lang="pl">Nagroda Padova</span>
+                            <span class="label" data-lang="de">Preis Padova</span>
+                            <span class="label" data-lang="es">Premio Padova</span>
+                            <span class="label" data-lang="zh">帕多瓦奖</span>
+                        </div>
+                        <div class="bio-stat">
+                            <span class="number">PhD</span>
+                            <span class="label" data-lang="fr">Doctorat</span>
+                            <span class="label" data-lang="en">Doctorate</span>
+                            <span class="label" data-lang="pl">Doktorat</span>
+                            <span class="label" data-lang="de">Doktorat</span>
+                            <span class="label" data-lang="es">Doctorado</span>
+                            <span class="label" data-lang="zh">博士</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section section-with-bg">
+        <div class="section-bg contact-bg"></div>
+        <div class="section-bg-gradient"></div>
+        <div class="section-container">
+            <p class="section-label reveal" data-lang="fr">R&eacute;servations & informations</p>
+            <p class="section-label reveal" data-lang="en">Bookings & information</p>
+            <p class="section-label reveal" data-lang="pl">Rezerwacje i informacje</p>
+            <p class="section-label reveal" data-lang="de">Buchungen & Informationen</p>
+            <p class="section-label reveal" data-lang="es">Reservas e informaci&oacute;n</p>
+            <p class="section-label reveal" data-lang="zh">预约与咨询</p>
+
+            <h2 class="section-title reveal reveal-delay-1" data-lang="fr">Contact</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="en">Contact</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="pl">Kontakt</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="de">Kontakt</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="es">Contacto</h2>
+            <h2 class="section-title reveal reveal-delay-1" data-lang="zh">联系方式</h2>
+
+            <div class="section-line reveal reveal-delay-2"></div>
+
+            <div class="contact-grid">
+                <div class="contact-card reveal">
+                    <h3 data-lang="fr">Contact direct</h3>
+                    <h3 data-lang="en">Direct contact</h3>
+                    <h3 data-lang="pl">Kontakt bezpośredni</h3>
+                    <h3 data-lang="de">Direktkontakt</h3>
+                    <h3 data-lang="es">Contacto directo</h3>
+                    <h3 data-lang="zh">直接联系</h3>
+                    <ul>
+                        <li><span class="contact-label">Email</span> <a href="mailto:joasia.sochacka@gmail.com">joasia.sochacka@gmail.com</a></li>
+                        <li><span class="contact-label" data-lang="fr">T&eacute;l</span><span class="contact-label" data-lang="en">Tel</span><span class="contact-label" data-lang="pl">Tel</span><span class="contact-label" data-lang="de">Tel</span><span class="contact-label" data-lang="es">Tel</span><span class="contact-label" data-lang="zh">电话</span> <a href="tel:+48509299782">+48 509 299 782</a></li>
+                        <li><span class="contact-label">Web</span> <a href="http://www.JoannaSochacka.com" target="_blank" rel="noopener">www.JoannaSochacka.com</a></li>
+                    </ul>
+                </div>
+
+                <div class="contact-card reveal reveal-delay-1">
+                    <h3>Management &mdash; AG Artists</h3>
+                    <ul>
+                        <li>Mr. Eric Szmatula</li>
+                        <li><span class="contact-label" data-lang="fr">T&eacute;l</span><span class="contact-label" data-lang="en">Tel</span><span class="contact-label" data-lang="pl">Tel</span><span class="contact-label" data-lang="de">Tel</span><span class="contact-label" data-lang="es">Tel</span><span class="contact-label" data-lang="zh">电话</span> <a href="tel:+33616243496">+33 6 16 24 34 96</a></li>
+                        <li><span class="contact-label">Email</span> <a href="mailto:agitato.artists@gmail.com">agitato.artists@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <h3 style="font-family: var(--font-display); font-weight: 400; color: var(--gold); margin-bottom: 20px;">
+                    <span data-lang="fr">R&eacute;seaux sociaux & streaming</span>
+                    <span data-lang="en">Social media & streaming</span>
+                    <span data-lang="pl">Media społecznościowe i streaming</span>
+                    <span data-lang="de">Soziale Medien & Streaming</span>
+                    <span data-lang="es">Redes sociales y streaming</span>
+                    <span data-lang="zh">社交媒体与流媒体</span>
+                </h3>
+                <div class="social-row">
+                    <a href="http://www.youtube.com/c/joannasochacka" target="_blank" rel="noopener" class="social-link">
+                        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        YouTube
+                    </a>
+                    <a href="https://www.instagram.com/joasia.sochacka/" target="_blank" rel="noopener" class="social-link">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                        Instagram
+                    </a>
+                    <a href="https://www.facebook.com/joannasochacka.pianist/" target="_blank" rel="noopener" class="social-link">
+                        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        Facebook
+                    </a>
+                    <a href="https://open.spotify.com/artist/6snML4CVwvUSji0oyVb9Uk" target="_blank" rel="noopener" class="social-link">
+                        <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        Spotify
+                    </a>
+                    <a href="https://wa.me/48509299782" target="_blank" rel="noopener" class="social-link">
+                        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="https://prod.steinway.com/artists/joanna-sochacka" target="_blank" rel="noopener" class="footer-steinway-badge">Steinway Artist</a>
+        <p data-lang="fr">&copy; 2025 Joanna Sochacka. Tous droits r&eacute;serv&eacute;s.</p>
+        <p data-lang="en">&copy; 2025 Joanna Sochacka. All rights reserved.</p>
+        <p data-lang="pl">&copy; 2025 Joanna Sochacka. Wszelkie prawa zastrzeżone.</p>
+        <p data-lang="de">&copy; 2025 Joanna Sochacka. Alle Rechte vorbehalten.</p>
+        <p data-lang="es">&copy; 2025 Joanna Sochacka. Todos los derechos reservados.</p>
+        <p data-lang="zh">&copy; 2025 Joanna Sochacka. 版权所有。</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // ============================================
+        // LANGUAGE SWITCHER
+        // ============================================
+        const LANGS = ['fr', 'en', 'pl', 'de', 'es', 'zh'];
+        const TITLES = {
+            fr: 'Joanna Sochacka - Pianiste Concertiste | Artiste Steinway',
+            en: 'Joanna Sochacka - Concert Pianist | Steinway Artist',
+            pl: 'Joanna Sochacka - Pianistka Koncertowa | Artystka Steinway',
+            de: 'Joanna Sochacka - Konzertpianistin | Steinway Künstlerin',
+            es: 'Joanna Sochacka - Pianista de Concierto | Artista Steinway',
+            zh: 'Joanna Sochacka - 音乐会钢琴家 | 施坦威艺术家'
+        };
+
+        function setLanguage(lang) {
+            if (!LANGS.includes(lang)) lang = 'fr';
+
+            // Update all data-lang elements
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+            });
+
+            // Update switcher buttons
+            document.querySelectorAll('[data-set-lang]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+            });
+
+            // Update html lang attribute and title
+            document.documentElement.lang = lang;
+            document.title = TITLES[lang] || TITLES.fr;
+
+            // Save preference and update hash
+            localStorage.setItem('jsochacka-lang', lang);
+            history.replaceState(null, '', lang === 'fr' ? window.location.pathname : '#' + lang);
+        }
+
+        // Language button clicks
+        document.querySelectorAll('[data-set-lang]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setLanguage(btn.getAttribute('data-set-lang'));
+            });
+        });
+
+        // Initialize language from hash or localStorage
+        const hashLang = window.location.hash.replace('#', '');
+        const savedLang = localStorage.getItem('jsochacka-lang');
+        setLanguage(hashLang && LANGS.includes(hashLang) ? hashLang : (savedLang || 'fr'));
+
+        // ============================================
+        // NAVBAR SCROLL EFFECT
+        // ============================================
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 80);
+        });
+
+        // ============================================
+        // MOBILE MENU TOGGLE
+        // ============================================
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        // ============================================
+        // SCROLL REVEAL
+        // ============================================
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // ============================================
+        // GALLERY DRAG SLIDER
+        // ============================================
+        const track = document.getElementById('galleryTrack');
+        let isDragging = false;
+        let startX = 0;
+        let scrollLeft = 0;
+        let dragMoved = false;
+
+        track.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            dragMoved = false;
+            startX = e.pageX - track.offsetLeft;
+            scrollLeft = track.scrollLeft;
+            track.classList.add('dragging');
+        });
+
+        track.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            const x = e.pageX - track.offsetLeft;
+            const walk = (x - startX) * 1.5;
+            if (Math.abs(walk) > 5) dragMoved = true;
+            track.scrollLeft = scrollLeft - walk;
+        });
+
+        const stopDrag = () => {
+            isDragging = false;
+            track.classList.remove('dragging');
+        };
+        track.addEventListener('mouseup', stopDrag);
+        track.addEventListener('mouseleave', stopDrag);
+
+        // Touch support
+        track.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].pageX - track.offsetLeft;
+            scrollLeft = track.scrollLeft;
+            dragMoved = false;
+        }, { passive: true });
+
+        track.addEventListener('touchmove', (e) => {
+            const x = e.touches[0].pageX - track.offsetLeft;
+            const walk = (x - startX) * 1.5;
+            if (Math.abs(walk) > 5) dragMoved = true;
+            track.scrollLeft = scrollLeft - walk;
+        }, { passive: true });
+
+        // Enable native horizontal scroll
+        track.style.overflowX = 'auto';
+        track.style.scrollbarWidth = 'none';
+        track.style.msOverflowStyle = 'none';
+
+        // Gallery arrow navigation
+        const galleryPrev = document.getElementById('galleryPrev');
+        const galleryNext = document.getElementById('galleryNext');
+        const scrollAmount = 400;
+
+        function updateGalleryArrows() {
+            galleryPrev.classList.toggle('hidden', track.scrollLeft <= 10);
+            galleryNext.classList.toggle('hidden', track.scrollLeft >= track.scrollWidth - track.clientWidth - 10);
+        }
+
+        galleryPrev.addEventListener('click', () => {
+            track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+
+        galleryNext.addEventListener('click', () => {
+            track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+
+        track.addEventListener('scroll', updateGalleryArrows);
+        updateGalleryArrows();
+
+        // Hide hint after first interaction
+        let hintHidden = false;
+        track.addEventListener('scroll', () => {
+            if (!hintHidden) {
+                hintHidden = true;
+                document.querySelectorAll('.gallery-hint').forEach(h => h.classList.add('hidden'));
+            }
+        });
+
+        // ============================================
+        // LIGHTBOX
+        // ============================================
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const galleryImages = Array.from(track.querySelectorAll('img'));
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            currentIndex = index;
+            lightboxImg.src = galleryImages[index].src;
+            lightboxImg.alt = galleryImages[index].alt;
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function showPrev() {
+            currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+            lightboxImg.src = galleryImages[currentIndex].src;
+            lightboxImg.alt = galleryImages[currentIndex].alt;
+        }
+
+        function showNext() {
+            currentIndex = (currentIndex + 1) % galleryImages.length;
+            lightboxImg.src = galleryImages[currentIndex].src;
+            lightboxImg.alt = galleryImages[currentIndex].alt;
+        }
+
+        // Click on gallery image to open lightbox (only if not dragging)
+        galleryImages.forEach((img, i) => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', () => {
+                if (!dragMoved) openLightbox(i);
+            });
+        });
+
+        // Click on hero portrait to open in lightbox
+        const heroPortrait = document.querySelector('.hero-portrait .portrait-frame');
+        if (heroPortrait) {
+            heroPortrait.addEventListener('click', () => {
+                const heroImg = heroPortrait.querySelector('.portrait-photo');
+                if (heroImg) {
+                    lightboxImg.src = heroImg.src;
+                    lightboxImg.alt = heroImg.alt;
+                    lightbox.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                    currentIndex = -1;
+                }
+            });
+        }
+
+        document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+        document.getElementById('lightboxPrev').addEventListener('click', showPrev);
+        document.getElementById('lightboxNext').addEventListener('click', showNext);
+
+        // Close on background click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') showPrev();
+            if (e.key === 'ArrowRight') showNext();
+        });
+    </script>
+
+</body>
+
+</html>
